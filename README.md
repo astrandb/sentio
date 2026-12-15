@@ -32,3 +32,5 @@ The representation is varying for different Sentio Pro models. The support is fa
 
 ## Links
 [Documentation](https://github.com/astrandb/sentio/wiki)
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=astrandb&repository=sentio&category=integration)
