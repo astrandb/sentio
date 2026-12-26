@@ -8,6 +8,9 @@
     "@astrandb"
   ],
   "config_flow": true,
+  "connectivity": [
+    "serial"
+  ],
   "dependencies": [
     "usb"
   ],
