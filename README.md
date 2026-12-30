@@ -4,7 +4,7 @@
 Custom component for Sentiotec sauna controller for integration in  Home Assistant
 
 ## Preparation
-In order to connect the Sentio Pro sauna controller you need a serial port with RS-485 interface on the server running Home Assistant. The integration uses the serial support that is built-in to Home Assistant. Thus all serial interfaces including TCP proxies shold work.
+In order to connect the Sentio Pro sauna controller you need a serial port with RS-485 interface on the server running Home Assistant. The integration uses the serial support that is built-in to Home Assistant. Thus most serial interfaces including TCP proxies should work.
 
 ## Installation
 ### Install with Marketplace (Recommended)
