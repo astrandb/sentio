@@ -4,20 +4,16 @@
 Custom component for Sentiotec sauna controller for integration in  Home Assistant
 
 ## Preparation
-In order to connect the Sentio Pro sauna controller you need a serial port with RS-485 interface on the server running Home Assistant. On Linux based machines the serial port is typically called /dev/ttyUSB0.
-
-The user running Homeassistant should be added to group dialout - not needed if user is root.
+In order to connect the Sentio Pro sauna controller you need a serial port with RS-485 interface on the server running Home Assistant. The integration uses the serial support that is built-in to Home Assistant. Thus all serial interfaces including TCP proxies shold work.
 
 ## Installation
-### Install with HACS (Recommended)
-Search for Sentio integration and install it directly from HACS. HACS will keep track of updates and you can easily upgrade to latest version.
+### Install with Marketplace (Recommended)
+Search for Sentio integration and install it directly from Marketplace. Select your serial interface when prompted. HA will keep track of updates and you can easily upgrade to latest version.
 
-Restart Home Assistant
-
-HACS can be found [here](https://hacs.xyz/)
 ### Install manually
 If you want to install manually, you probably already know how to proceed.
-## Configuration
+
+### Configuration
 Goto Settings->Integrations and press (+ Add integration)
 
 Search for Sentio
