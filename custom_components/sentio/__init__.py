@@ -51,7 +51,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SentioConfigEntry):
     """Set up sentio sauna from a config entry."""
 
     def poll_update(event_time):
-        _LOGGER.debug("Entered pollupdate")
+        _LOGGER.debug("Entered poll_update")
         _api.update()
         _LOGGER.debug("Calling dispatcher_send")
         dispatcher_send(hass, SIGNAL_UPDATE_SENTIO)
@@ -75,18 +75,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: SentioConfigEntry):
     )
 
     # Get initial states and data from API
-    _api.update()
+    await hass.async_add_executor_job(_api.update)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
-    async_track_time_interval(hass, poll_update, SCAN_INTERVAL)
+    entry.async_on_unload(async_track_time_interval(hass, poll_update, SCAN_INTERVAL))
     dispatcher_send(hass, SIGNAL_UPDATE_SENTIO)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SentioConfigEntry):
     """Unload the config entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unload_ok:
+        await hass.async_add_executor_job(entry.runtime_data.client.close)
+    return unload_ok
 
 
 async def async_migrate_entry(hass: HomeAssistant, config_entry: SentioConfigEntry):
