@@ -30,3 +30,9 @@ The representation is varying for different Sentio Pro models. The support is fa
 [Documentation](https://github.com/astrandb/sentio/wiki)
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=astrandb&repository=sentio&category=integration)
+
+## Disclaimer
+The package and its author are not affiliated with Sentiotec or Harvia. Use at your own risk.
+
+## License
+The package is released under the MIT license.
