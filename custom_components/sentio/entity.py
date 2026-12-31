@@ -30,9 +30,13 @@ class SentioEntity(Entity):
         self._attr_should_poll = False
         self._attr_has_entity_name = True
 
-    async def async_added_to_hass(self):
+    async def async_added_to_hass(self) -> None:
         """Register callbacks."""
-        async_dispatcher_connect(self.hass, SIGNAL_UPDATE_SENTIO, self._update_callback)
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, SIGNAL_UPDATE_SENTIO, self._update_callback
+            )
+        )
 
     @callback
     def _update_callback(self):
